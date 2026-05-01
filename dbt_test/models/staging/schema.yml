@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: ethereum
+    tables:
+      - name: staking_deposits
+
+models:
+  - name: stg_staking_deposits
+    description: "Cleaned staking deposits from Ethereum"
+    columns:
+      - name: wallet_address
+        description: "Depositing wallet address"
+        tests:
+          - not_null
+      - name: eth_amount
+        description: "Amount staked in ETH"
+        tests:
+          - not_null
+      - name: deposit_date
+        description: "Date of deposit"
+        tests:
+          - not_null

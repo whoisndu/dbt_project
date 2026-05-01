@@ -1,9 +1,7 @@
 {{ config(materialized='view') }}
 
-SELECT
-    DATE_TRUNC(block_time, DAY) AS deposit_date,
-    tx_from AS wallet_address,
-    amount_staked AS eth_amount,
-    validator_pubkey
-FROM {{ source('ethereum', 'staking_deposits') }}
-WHERE tx_from IS NOT NULL
+select
+  current_date() as deposit_date,
+  'demo_wallet' as wallet_address,
+  32 as eth_amount,
+  'demo_validator' as validator_pubkey
